@@ -2,10 +2,8 @@ public class Simulation {
     public static final char ALIVE = '#';
     public static final char DEAD = ' ';
 
-    Board board = new Board();
-
-    int rows = board.getRows();
-    int cols = board.getCols();
+    int rows;
+    int cols;
 
     private int[][] dirs = {{-1, -1}, {-1, 0}, {-1, 1}, // cells on the left
                             {0, -1}, {0, 1},            // cells above and below
@@ -15,8 +13,8 @@ public class Simulation {
     }
 
     public char[][] nextState(char[][] currState) {
-        int rows = currState.length;
-        int cols = currState[0].length;
+        rows = currState.length;
+        cols = currState[0].length;
 
         char[][] nextState = new char[rows][cols];
 
@@ -31,8 +29,13 @@ public class Simulation {
     private char applyRules(char[][] currState, int r, int c) {
         int neighbors = getNeighborCount(currState, r, c);
 
-        if (neighbors == 2 || neighbors == 3) {
+        if (neighbors == 3) {
             return ALIVE;
+        }
+        if (neighbors == 2) {
+            if (currState[r][c] == ALIVE) {
+                return ALIVE;
+            }
         }
         return DEAD;
     }
